@@ -10,7 +10,7 @@ import java.nio.charset.StandardCharsets;
 
 public class FirebaseAuthService {
 
-    private static final String API_KEY = "AIzaSyCrAQcOx0uI_Y89uUw3sNv8dXqr-uv91a4";
+    private static final String API_KEY = "API_KEY";
 
     private static String idToken;
     private static String userId;
