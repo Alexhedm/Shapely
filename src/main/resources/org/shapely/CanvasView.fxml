@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.canvas.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<?import javafx.scene.Group?>
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.shapely.controllers.CanvasController"
+            prefWidth="1200"
+            prefHeight="800">
+
+    <top>
+        <ToolBar style="-fx-background-color: #f2f2f2; -fx-padding: 8;">
+
+            <MenuButton fx:id="penToolsMenu" text="Pen Tools">
+                <items>
+                    <MenuItem fx:id="pencilMenu" text="Pencil" onAction="#setPencilTool"/>
+                    <MenuItem fx:id="penMenu" text="Pen" onAction="#setPenTool"/>
+                    <MenuItem fx:id="brushMenu" text="Brush" onAction="#setBrushTool"/>
+                </items>
+            </MenuButton>
+
+            <Button fx:id="sprayButton"
+                    text="Spray"
+                    onAction="#setSprayTool"/>
+
+            <MenuButton fx:id="shapesMenu" text="Shapes">
+                <items>
+                    <MenuItem fx:id="rectangleMenu"
+                              text="[ ] Rectangle"
+                              onAction="#setRectangleTool"/>
+                    <MenuItem fx:id="circleMenu"
+                              text="( ) Circle"
+                              onAction="#setCircleTool"/>
+                    <MenuItem fx:id="triangleMenu"
+                              text="/\ Triangle"
+                              onAction="#setTriangleTool"/>
+                </items>
+            </MenuButton>
+
+            <Button fx:id="eraserButton"
+                    text="Eraser"
+                    onAction="#setEraserTool"/>
+
+            <Button fx:id="fillButton"
+                    text="Fill"
+                    onAction="#setFillTool"/>
+
+            <MenuButton fx:id="brushSizeMenu" text="Brush Size">
+                <items>
+                    <CustomMenuItem>
+                        <content>
+                            <HBox spacing="6" style="-fx-padding: 6;">
+                                <Label text="px:"/>
+                                <TextField fx:id="brushSizeField"
+                                           prefWidth="60"
+                                           text="2"/>
+                                <Button fx:id="applyBrushSizeButton"
+                                        text="Apply"
+                                        onAction="#applyBrushSize"/>
+                            </HBox>
+                        </content>
+                    </CustomMenuItem>
+                </items>
+            </MenuButton>
+
+            <ColorPicker fx:id="colorPicker"/>
+
+            <Button fx:id="clearCanvasButton"
+                    text="Clear Canvas"
+                    onAction="#handleClearCanvas"/>
+
+            <Pane HBox.hgrow="ALWAYS"/>
+
+            <Button fx:id="finishButton"
+                    text="Return Home"
+                    onAction="#handleReturnHome"
+                    style="-fx-background-color: transparent; -fx-font-weight: bold;"/>
+
+        </ToolBar>
+    </top>
+
+    <center>
+        <StackPane fx:id="canvasContainer">
+            <Group fx:id="canvasGroup">
+                <Canvas fx:id="canvas"/>
+                <Canvas fx:id="previewCanvas"/>
+            </Group>
+        </StackPane>
+
+    </center>
+
+</BorderPane>

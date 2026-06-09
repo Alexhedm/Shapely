@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.shapely.controllers.LoginController"
+            prefWidth="420" prefHeight="320">
+
+    <center>
+        <VBox spacing="12" alignment="CENTER">
+            <Label text="Shapely Login" style="-fx-font-size: 20px;"/>
+
+            <TextField fx:id="emailField" promptText="Email" maxWidth="500"/>
+            <PasswordField fx:id="passwordField" promptText="Password" maxWidth="500"/>
+
+            <Label fx:id="errorLabel" textFill="red"/>
+
+            <HBox spacing="10" alignment="CENTER">
+                <Button text="Login" onAction="#handleLogin"/>
+                <Button text="Register" onAction="#handleRegister"/>
+            </HBox>
+            <CheckBox fx:id="rememberMeCheckBox" text="Remember me" />
+        </VBox>
+    </center>
+
+</BorderPane>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="org.shapely.controllers.HomeController"
+           prefWidth="500" prefHeight="500">
+
+    <VBox alignment="CENTER" spacing="16">
+        <Label fx:id="titleLabel"
+               style="-fx-font-size: 32px; -fx-font-weight: bold;"/>
+
+        <VBox alignment="CENTER" spacing="12">
+            <Button fx:id="freeDrawButton" prefWidth="200" onAction="#handleFreeDraw"/>
+            <Button fx:id="dailyButton" prefWidth="200" onAction="#handleDaily"/>
+            <Button fx:id="coopButton" prefWidth="200" onAction="#handleCoop"/>
+            <Button fx:id="galleryButton" prefWidth="200" onAction="#handleGallery"/>
+        </VBox>
+    </VBox>
+
+    <AnchorPane pickOnBounds="false">
+
+        <HBox spacing="10"
+              AnchorPane.bottomAnchor="16"
+              AnchorPane.rightAnchor="16"
+              alignment="CENTER">
+
+            <Button fx:id="languageButton"
+                    prefWidth="44" prefHeight="44"
+                    onAction="#handleToggleLanguage">
+                <graphic>
+                    <ImageView fx:id="languageImageView"
+                               fitWidth="28"
+                               fitHeight="28"
+                               preserveRatio="true"/>
+                </graphic>
+            </Button>
+
+            <Button fx:id="settingsButton"
+                    prefWidth="44" prefHeight="44"
+                    onAction="#handleSettings">
+                <graphic>
+                    <ImageView fx:id="settingsImageView"
+                               fitWidth="24"
+                               fitHeight="24"
+                               preserveRatio="true"/>
+                </graphic>
+            </Button>
+
+        </HBox>
+
+    </AnchorPane>
+
+</StackPane>

@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.canvas.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Group?>
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.shapely.controllers.DailyController"
+            prefWidth="1200" prefHeight="800">
+
+    <!-- ===================== TOP TOOLBAR ===================== -->
+    <top>
+        <ToolBar style="-fx-background-color: #f2f2f2; -fx-padding: 8;">
+
+            <MenuButton fx:id="penToolsMenu">
+                <items>
+                    <MenuItem fx:id="pencilMenu" onAction="#setPencilTool"/>
+                    <MenuItem fx:id="penMenu" onAction="#setPenTool"/>
+                    <MenuItem fx:id="brushMenu" onAction="#setBrushTool"/>
+                </items>
+            </MenuButton>
+
+            <Button fx:id="sprayButton" onAction="#setSprayTool"/>
+
+            <MenuButton fx:id="shapesMenu">
+                <items>
+                    <MenuItem fx:id="rectangleMenu" onAction="#setRectangleTool"/>
+                    <MenuItem fx:id="circleMenu" onAction="#setCircleTool"/>
+                    <MenuItem fx:id="triangleMenu" onAction="#setTriangleTool"/>
+                </items>
+            </MenuButton>
+
+            <Button fx:id="eraserButton" onAction="#setEraserTool"/>
+            <Button fx:id="fillButton" onAction="#setFillTool"/>
+
+            <MenuButton fx:id="brushSizeMenu">
+                <items>
+                    <CustomMenuItem>
+                        <content>
+                            <HBox spacing="6" style="-fx-padding: 6;">
+                                <Label fx:id="brushSizeLabel"/>
+                                <TextField fx:id="brushSizeField" prefWidth="60" text="2"/>
+                                <Button fx:id="applyBrushSizeButton" onAction="#applyBrushSize"/>
+                            </HBox>
+                        </content>
+                    </CustomMenuItem>
+                </items>
+            </MenuButton>
+
+            <HBox spacing="6" alignment="CENTER_LEFT" style="-fx-padding: 0 8 0 8;">
+                <ColorPicker fx:id="colorPicker"/>
+                <HBox fx:id="colorPalette" spacing="6"/>
+            </HBox>
+
+            <Button fx:id="clearCanvasButton" onAction="#handleClearCanvas"/>
+
+            <Pane HBox.hgrow="ALWAYS"/>
+
+
+            <Button fx:id="finishButton"
+                    onAction="#saveCanvasAsPng"
+                    style="-fx-background-color: transparent; -fx-font-weight: bold;"/>
+
+            <Button fx:id="exit"
+                    onAction="#handleFinish"
+                    style="-fx-background-color: transparent; -fx-font-weight: bold;"/>
+        </ToolBar>
+    </top>
+
+    <!-- ===================== CANVAS + OVERLAY ===================== -->
+    <center>
+        <StackPane>
+
+            <!-- Drawing canvases -->
+            <StackPane fx:id="canvasContainer">
+                <Group fx:id="canvasGroup">
+                    <Canvas fx:id="canvas"/>
+                    <Canvas fx:id="previewCanvas"/>
+                </Group>
+            </StackPane>
+
+
+            <!-- Subject (always visible) -->
+            <?import javafx.geometry.Insets?>
+
+            <Label fx:id="subjectLabel"
+                   alignment="CENTER"
+                   StackPane.alignment="TOP_CENTER"
+                   style="
+         -fx-font-size: 22px;
+         -fx-font-weight: bold;
+         -fx-text-fill: #222;
+         -fx-background-color: rgba(255,255,255,0.85);
+         -fx-padding: 8 20 8 20;
+         -fx-background-radius: 10;">
+
+                <StackPane.margin>
+                    <Insets top="16" right="16" bottom="16" left="16"/>
+                </StackPane.margin>
+
+            </Label>
+
+
+            <!-- Constraint overlay -->
+            <StackPane fx:id="overlayBox"
+                       alignment="CENTER"
+                       mouseTransparent="true"
+                       style="-fx-background-color: rgba(0,0,0,0.15);">
+
+                <VBox fx:id="constraintBox"
+                      alignment="CENTER"
+                      spacing="12"/>
+            </StackPane>
+
+        </StackPane>
+    </center>
+
+</BorderPane>
